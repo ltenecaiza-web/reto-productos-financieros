@@ -1,59 +1,113 @@
-# RetoProductosFinancieros
+# # Sistema de Gestión de Productos Financieros
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Aplicación web desarrollada con Angular para la administración de productos financieros, que permite consultar, buscar, registrar, editar y eliminar productos mediante una interfaz intuitiva y adaptable.
 
-## Development server
+## Tecnologías utilizadas
 
-To start a local development server, run:
+- **Angular 22**
+- **TypeScript**
+- **HTML5 y CSS3**
+- **Reactive Forms** para la gestión y validación de formularios.
+- **Angular Signals** para la gestión reactiva del estado.
+- **Vitest** para pruebas unitarias.
+- **LocalStorage** para persistencia de información en el navegador.
+
+## Funcionalidades
+
+- **Listado de productos:** visualización de los productos registrados.
+- **Búsqueda:** filtrado de productos.
+- **Paginación:** selección de 5, 10 o 20 registros por página.
+- **Registro:** creación de nuevos productos con validaciones.
+- **Edición:** actualización de la información de productos existentes.
+- **Eliminación:** confirmación antes de eliminar un producto.
+- **Validaciones:** campos obligatorios, longitudes permitidas, identificación única y validación de fechas.
+- **Persistencia:** conservación de los registros mediante LocalStorage.
+
+## Validaciones implementadas
+
+- ID obligatorio, entre 3 y 10 caracteres y sin duplicados.
+- Nombre obligatorio, entre 5 y 100 caracteres.
+- Descripción obligatoria, entre 10 y 200 caracteres.
+- Logo obligatorio.
+- Fecha de lanzamiento igual o posterior a la fecha actual.
+- Fecha de revisión exactamente un año después de la fecha de lanzamiento.
+
+## Instalación y ejecución
+
+### Requisitos previos
+
+- Node.js
+- npm
+- Angular CLI
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/ltenecaiza-web/reto-productos-financieros.git
+```
+
+### 2. Ingresar al proyecto
+
+```bash
+cd reto-productos-financieros
+```
+
+### 3. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 4. Ejecutar la aplicación
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir en el navegador:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pruebas unitarias
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para ejecutar las pruebas:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Para ejecutar las pruebas y generar el informe de cobertura:
 
 ```bash
-ng e2e
+ng test --coverage --watch=false
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Resultados de cobertura
 
-## Additional Resources
+| Métrica | Cobertura |
+|---|---:|
+| Statements | 84.02% |
+| Branches | 94.16% |
+| Functions | 80.28% |
+| Lines | 91.13% |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Pruebas ejecutadas:** 61 pruebas exitosas.
+
+## Persistencia de datos
+
+La aplicación utiliza `LocalStorage` como mecanismo de persistencia local para permitir el registro, consulta, edición y eliminación de productos desde el navegador.
+
+**Nota técnica:** durante el desarrollo se presentaron errores de disponibilidad HTTP 503 en el servicio API proporcionado para la prueba. Por este motivo, se implementó una alternativa local con `LocalStorage`. Esta versión no realiza operaciones contra el servicio API externo.
+
+## Autor
+
+**Leidy Tene**  
+Ingeniera en Tecnologías de la Información.
+
+GitHub: [@ltenecaiza-web](https://github.com/ltenecaiza-web)
+
+## Repositorio
+
+[reto-productos-financieros](https://github.com/ltenecaiza-web/reto-productos-financieros)
