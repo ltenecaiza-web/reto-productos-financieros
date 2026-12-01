@@ -1,0 +1,78 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+th, td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+th {
+  background: #f4f5f8;
+  color: #333;
+  font-weight: 600;
+}
+
+.product-logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+.action-menu {
+  position: relative;
+  text-align: center;
+}
+
+.action-menu summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 23px;
+  color: #555;
+}
+
+.action-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-options {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 25px;
+  min-width: 120px;
+  padding: 5px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.menu-options button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-options button:hover {
+  background: #f4f5f8;
+}

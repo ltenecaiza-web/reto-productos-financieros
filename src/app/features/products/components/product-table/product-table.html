@@ -1,0 +1,54 @@
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre del producto</th>
+        <th>Descripción</th>
+        <th>Fecha de liberación</th>
+        <th>Fecha de revisión</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of products; track product.id) {
+        <tr>
+          <td>
+            <img
+              [src]="product.logo"
+              [alt]="'Logo de ' + product.name"
+              class="product-logo"
+            />
+          </td>
+
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.date_release | slice:0:10 }}</td>
+          <td>{{ product.date_revision | slice:0:10 }}</td>
+
+          <td>
+            <details class="action-menu">
+              <summary aria-label="Opciones del producto">⋮</summary>
+
+              <div class="menu-options">
+                <button type="button" (click)="edit.emit(product)">
+                  Editar
+                </button>
+
+                <button type="button" (click)="delete.emit(product)">
+                  Eliminar
+                </button>
+              </div>
+            </details>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay productos registrados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

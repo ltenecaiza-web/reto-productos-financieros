@@ -1,0 +1,107 @@
+<main class="form-page">
+  <header class="brand">
+    <span class="brand-icon">B</span>
+    <strong>BANCO<br />PICHINCHA</strong>
+  </header>
+
+  <section class="form-card">
+    <h1>{{ editing ? 'Formulario de Edición' : 'Formulario de Registro' }}</h1>
+
+    <form [formGroup]="productForm" (ngSubmit)="submitForm()">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="id">ID</label>
+          <input id="id" type="text" formControlName="id" placeholder="Ej. trj-crd" />
+
+          @if (form.id.touched && form.id.errors?.['required']) {
+            <small>Este campo es requerido.</small>
+          }
+          @if (form.id.touched && form.id.errors?.['minlength']) {
+            <small>El ID debe tener mínimo 3 caracteres.</small>
+          }
+          @if (form.id.touched && form.id.errors?.['maxlength']) {
+            <small>El ID debe tener máximo 10 caracteres.</small>
+          }
+          @if (form.id.touched && form.id.errors?.['idExists']) {
+            <small>Este ID ya existe.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input id="name" type="text" formControlName="name" placeholder="Nombre del producto" />
+
+          @if (form.name.touched && form.name.errors) {
+            <small>El nombre es requerido y debe tener entre 5 y 100 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="description">Descripción</label>
+          <input id="description" type="text" formControlName="description" placeholder="Descripción del producto" />
+
+          @if (form.description.touched && form.description.errors) {
+            <small>La descripción debe tener entre 10 y 200 caracteres.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="logo">Logo (URL)</label>
+          <input id="logo" type="url" formControlName="logo" placeholder="https://..." />
+
+          @if (form.logo.touched && form.logo.errors?.['required']) {
+            <small>Este campo es requerido.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="date_release">Fecha de Liberación</label>
+          <input
+            id="date_release"
+            type="date"
+            formControlName="date_release"
+            [min]="today"
+            (change)="onReleaseChange()"
+          />
+
+          @if (productForm.errors?.['releaseDateInvalid'] && form.date_release.touched) {
+            <small>La fecha debe ser igual o posterior a hoy.</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="date_revision">Fecha de Revisión</label>
+          <input
+            id="date_revision"
+            type="date"
+            formControlName="date_revision"
+            readonly
+          />
+
+          @if (productForm.errors?.['revisionDateInvalid']) {
+            <small>Debe ser exactamente un año después de la liberación.</small>
+          }
+        </div>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="button" class="btn-reset" (click)="resetForm()">
+          Reiniciar
+        </button>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="saving || productForm.pending"
+        >
+          {{ saving ? 'Guardando...' : (editing ? 'Guardar cambios' : 'Agregar') }}
+        </button>
+      </div>
+    </form>
+  </section>
+</main>

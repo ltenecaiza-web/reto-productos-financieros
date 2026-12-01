@@ -1,0 +1,116 @@
+
+<main class="products-page">
+  <header class="brand">
+    <span class="brand-icon">B</span>
+    <strong>BANCO<br />PICHINCHA</strong>
+  </header>
+
+  @if (loading()) {
+    <p class="loading">Cargando productos...</p>
+  } @else if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadProducts()">Reintentar</button>
+    </div>
+  } @else {
+
+    <section class="top-toolbar">
+
+      <input
+        type="search"
+        placeholder="Search..."
+        [value]="searchTerm()"
+        (input)="onSearchChange($any($event.target).value)"
+        aria-label="Buscar productos"
+      />
+
+      <a routerLink="/products/new" class="add-button">
+        Agregar
+      </a>
+
+    </section>
+
+    <section class="products-container">
+
+      <app-product-table
+        [products]="paginatedProducts()"
+        (edit)="editProduct($event)"
+        (delete)="openDeleteModal($event)"
+      />
+
+      <footer class="table-footer">
+
+        <span class="results-count">
+          {{ filteredProducts().length }} Resultados
+        </span>
+
+        <div class="pagination-controls">
+
+          <select
+            aria-label="Registros por página"
+            [value]="pageSize()"
+            (change)="onPageSizeChange(+$any($event.target).value)"
+          >
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+
+          <div class="page-buttons">
+            <button
+              type="button"
+              (click)="previousPage()"
+              [disabled]="currentPage() === 1"
+            >
+              Anterior
+            </button>
+
+            <span>{{ currentPage() }} / {{ totalPages() }}</span>
+
+            <button
+              type="button"
+              (click)="nextPage()"
+              [disabled]="currentPage() === totalPages()"
+            >
+              Siguiente
+            </button>
+          </div>
+
+        </div>
+
+      </footer>
+    </section>
+  }
+
+  @if (showDeleteModal() && selectedProduct()) {
+    <div class="modal-overlay">
+      <section class="modal-card" role="dialog" aria-modal="true">
+
+        <p>
+          ¿Estás seguro de eliminar el producto
+          <strong>{{ selectedProduct()?.name }}</strong>?
+        </p>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="closeDeleteModal()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="button"
+            class="btn-delete"
+            (click)="confirmDelete()"
+          >
+            Eliminar
+          </button>
+        </div>
+
+      </section>
+    </div>
+  }
+
+</main>
